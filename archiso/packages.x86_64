@@ -1,0 +1,85 @@
+# --- Système de base -------------------------------------------------------
+base
+linux
+linux-firmware
+amd-ucode
+intel-ucode
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+sudo
+nano
+bash-completion
+pacman-contrib
+pciutils
+usbutils
+xdg-user-dirs
+xdg-utils
+
+# --- Disques et installation (Calamares) ----------------------------------
+arch-install-scripts
+grub
+efibootmgr
+dosfstools
+e2fsprogs
+btrfs-progs
+exfatprogs
+ntfs-3g
+cryptsetup
+lvm2
+rsync
+squashfs-tools
+calamares
+
+# --- Matériel : Ryzen 5 3500U / Radeon Vega 8 ------------------------------
+mesa
+vulkan-radeon
+power-profiles-daemon
+sof-firmware
+
+# --- Réseau, son, Bluetooth ------------------------------------------------
+networkmanager
+wireless-regdb
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+bluez
+bluez-utils
+
+# --- Bureau : KDE Plasma 6 (sélection minimale) ----------------------------
+xorg-server
+xf86-input-libinput
+qt6-wayland
+plasma-desktop
+plasma-workspace
+systemsettings
+plasma-nm
+plasma-pa
+powerdevil
+bluedevil
+kscreen
+kde-gtk-config
+breeze
+breeze-gtk
+xdg-desktop-portal-kde
+kwallet-pam
+sddm
+sddm-kcm
+plymouth
+
+# --- Applications ----------------------------------------------------------
+dolphin
+konsole
+kate
+ark
+gwenview
+spectacle
+firefox
+firefox-i18n-fr
+
+# --- Polices ---------------------------------------------------------------
+inter-font
+noto-fonts
+noto-fonts-emoji

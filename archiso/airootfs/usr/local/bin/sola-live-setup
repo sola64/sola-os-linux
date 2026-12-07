@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Prépare la session d'essai : utilisateur « liveuser » sans mot de passe,
+# connexion automatique et raccourci « Installer Sola OS » sur le bureau.
+# Tout est créé au démarrage : rien de tout cela n'est copié sur le disque à l'installation.
+set -euo pipefail
+
+user=liveuser
+home=/home/$user
+
+if ! id "$user" &>/dev/null; then
+    useradd -m -G wheel,audio,video,network,storage,lp -s /usr/bin/bash -c "Session d'essai" "$user"
+fi
+passwd -d "$user" >/dev/null
+
+install -Dm440 /dev/stdin /etc/sudoers.d/10-sola-live <<<"$user ALL=(ALL:ALL) NOPASSWD: ALL"
+
+install -Dm644 /dev/stdin /etc/sddm.conf.d/20-sola-live.conf <<EOF2
+[Autologin]
+User=$user
+Session=plasma
+Relogin=false
+EOF2
+
+# Dossiers en français, créés d'avance pour poser le raccourci sur le bureau.
+for d in Bureau Documents Téléchargements Images Musique Vidéos; do
+    install -d -o "$user" -g "$user" "$home/$d"
+done
+install -d -o "$user" -g "$user" "$home/.config"
+cat > "$home/.config/user-dirs.dirs" <<'EOF2'
+XDG_DESKTOP_DIR="$HOME/Bureau"
+XDG_DOCUMENTS_DIR="$HOME/Documents"
+XDG_DOWNLOAD_DIR="$HOME/Téléchargements"
+XDG_PICTURES_DIR="$HOME/Images"
+XDG_MUSIC_DIR="$HOME/Musique"
+XDG_VIDEOS_DIR="$HOME/Vidéos"
+EOF2
+echo "fr_FR" > "$home/.config/user-dirs.locale"
+
+if [[ -f /usr/share/applications/sola-install.desktop ]]; then
+    install -m755 -o "$user" -g "$user" /usr/share/applications/sola-install.desktop "$home/Bureau/sola-install.desktop"
+fi
+chown -R "$user:$user" "$home/.config"

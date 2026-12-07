@@ -1,0 +1,14 @@
+[Unit]
+Description=Sola OS : préparation de la session d'essai
+# Ne tourne que sur la clé USB, jamais sur le système installé.
+ConditionKernelCommandLine=archisobasedir
+After=systemd-sysusers.service systemd-tmpfiles-setup.service
+Before=display-manager.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/sola-live-setup
+
+[Install]
+WantedBy=multi-user.target

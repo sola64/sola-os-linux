@@ -1,0 +1,12 @@
+# Garde l'identité « Sola OS » quand le paquet filesystem est mis à jour.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+
+[Action]
+Description = Sola OS : écriture de /usr/lib/os-release...
+When = PostTransaction
+Depends = sh
+Exec = /bin/sh /usr/local/lib/sola/apply-os-release.sh

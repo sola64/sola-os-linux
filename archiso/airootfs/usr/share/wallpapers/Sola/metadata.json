@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "Sola",
+    "Name": "Sola",
+    "Authors": [
+      {
+        "Name": "Sola OS"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}

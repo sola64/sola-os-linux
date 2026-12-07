@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Marque Sola monochrome pour la barre de menus : soleil + barre. -->
+  <circle cx="8" cy="6.2" r="4.2" fill="#f5f3ef"/>
+  <rect x="2.6" y="12" width="10.8" height="2.4" rx="1.2" fill="#f5f3ef"/>
+</svg>

@@ -1,0 +1,78 @@
+name: ISO Sola OS
+
+# Construit l'ISO dans un conteneur Arch Linux.
+# - Tag « v* » poussé (ex. v0.1.0) : release GitHub publiée avec l'ISO.
+# - Lancement manuel (onglet Actions) : ISO disponible en « artifact » 7 jours,
+#   et en pré-version si « publier » est coché.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publier:
+        description: "Publier aussi en pré-version (release GitHub)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Libérer de l'espace disque
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af >/dev/null
+          df -h /
+
+      - name: Cache des paquets maison (Calamares)
+        uses: actions/cache@v4
+        with:
+          path: .cache/pkgs
+          key: pkgs-${{ hashFiles('pkgbuilds/**') }}
+
+      - name: Construire l'ISO (conteneur archlinux)
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD:/src" -w /src \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            archlinux:latest bash scripts/build-iso.sh
+
+      - name: Préparer la release (somme SHA-256, découpage si > 2 Gio)
+        run: bash scripts/prepare-release.sh
+
+      - name: Artifact (lancement manuel)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sola-os-iso
+          path: release/*
+          retention-days: 7
+          compression-level: 0
+
+      - name: Release GitHub
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publier
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('build-{0}', github.run_number) }}
+          name: Sola OS ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('(test {0})', github.run_number) }}
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+          files: release/*
+          body: |
+            ISO de Sola OS (Arch Linux + KDE Plasma 6, habillage Sola).
+
+            **Installation** : voir le README, section « Mettre Sola OS sur une clé USB ».
+            Si l'ISO est en plusieurs morceaux (`.part00`, `.part01`…), lisez `RECOLLER-ISO.txt`.
+            Vérifiez toujours la somme SHA-256 avant d'écrire la clé.
+
+            ⚠️ L'installation par défaut efface tout le disque : sauvegardez vos fichiers avant.

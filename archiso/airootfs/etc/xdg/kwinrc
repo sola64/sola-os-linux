@@ -1,0 +1,23 @@
+[org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
+# Boutons à gauche, comme sur macOS : fermer, réduire, agrandir.
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+BorderSize=None
+BorderSizeAuto=false
+
+[Windows]
+BorderlessMaximizedWindows=false
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+magiclampEnabled=true
+squashEnabled=false
+
+[Effect-overview]
+BorderActivate=7
+
+[TabBox]
+LayoutName=org.kde.breeze.desktop

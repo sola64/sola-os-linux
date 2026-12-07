@@ -1,0 +1,34 @@
+---
+componentName:  sola
+welcomeStyleCalamares: false
+welcomeExpandingLogo:  true
+windowExpanding:  normal
+windowSize: 960px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Sola OS"
+    shortProductName:    "Sola OS"
+    version:             "rolling"
+    shortVersion:        "rolling"
+    versionedName:       "Sola OS"
+    shortVersionedName:  "Sola OS"
+    bootloaderEntryName: "SolaOS"
+    productUrl:          "https://github.com/sola64/sola-os-linux"
+    supportUrl:          "https://github.com/sola64/sola-os-linux/issues"
+
+images:
+    productIcon:    "logo.png"
+    productLogo:    "logo.png"
+    productWelcome: "welcome.png"
+
+style:
+    SidebarBackground:        "#141218"
+    SidebarText:              "#f5f3ef"
+    SidebarTextCurrent:       "#141218"
+    SidebarBackgroundCurrent: "#ff9f43"
+
+slideshow:    "show.qml"
+slideshowAPI: 2

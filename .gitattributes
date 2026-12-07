@@ -1,0 +1,4 @@
+# Fichiers Linux : toujours en fins de ligne LF, même sous Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

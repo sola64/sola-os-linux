@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Installer Sola OS
+Name[en]=Install Sola OS
+Comment=Installer Sola OS sur le disque de cet ordinateur
+Exec=/usr/local/bin/sola-installer
+Icon=sola-logo
+Terminal=false
+Categories=System;
+Keywords=installer;installation;calamares;

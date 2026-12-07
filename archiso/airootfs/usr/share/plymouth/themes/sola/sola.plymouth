@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sola
+Description=Démarrage de Sola OS : soleil, nom et barre de progression.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sola
+ScriptFile=/usr/share/plymouth/themes/sola/sola.script

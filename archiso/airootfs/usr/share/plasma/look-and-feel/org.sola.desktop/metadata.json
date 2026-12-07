@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Sola OS"
+            }
+        ],
+        "Category": "",
+        "Description": "Barre de menus en haut, dock en bas, couleurs Sola.",
+        "Id": "org.sola.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Sola",
+        "Version": "1.0",
+        "Website": "https://github.com/sola64/sola-os-linux"
+    },
+    "X-Plasma-APIVersion": "2"
+}

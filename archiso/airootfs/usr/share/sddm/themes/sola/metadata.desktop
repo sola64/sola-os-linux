@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Sola
+Description=Écran de connexion de Sola OS
+Author=Sola OS
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/sola64/sola-os-linux
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=sola
+Theme-API=2.0
+QtVersion=6

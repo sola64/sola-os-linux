@@ -1,0 +1,13 @@
+# remove from airootfs!
+# Génère fr_FR.UTF-8 pendant la construction de l'ISO.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = glibc
+
+[Action]
+Description = Sola OS : génération des langues (fr_FR.UTF-8)...
+When = PostTransaction
+Depends = glibc
+Exec = /usr/bin/locale-gen

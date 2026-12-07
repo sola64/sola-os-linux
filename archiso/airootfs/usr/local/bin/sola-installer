@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Lance l'installateur Calamares avec les droits administrateur.
+exec sudo --preserve-env=DISPLAY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XAUTHORITY,XDG_SESSION_TYPE,QT_QPA_PLATFORM,LANG,LANGUAGE \
+    /usr/bin/calamares "$@"
