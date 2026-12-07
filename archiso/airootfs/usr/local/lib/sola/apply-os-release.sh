@@ -13,3 +13,12 @@ SUPPORT_URL="https://github.com/sola64/sola-os-linux/issues"
 BUG_REPORT_URL="https://github.com/sola64/sola-os-linux/issues"
 LOGO=sola-logo
 OSR
+
+# /etc/lsb-release (installé avec open-vm-tools) : même identité.
+if [ -e /etc/lsb-release ]; then
+    cat > /etc/lsb-release <<'LSB'
+DISTRIB_ID="SolaOS"
+DISTRIB_RELEASE="rolling"
+DISTRIB_DESCRIPTION="Sola OS"
+LSB
+fi

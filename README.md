@@ -20,6 +20,7 @@ mais fonctionne sur la plupart des PC 64 bits récents.
 | Applications | Firefox (en français), Dolphin, Konsole, Kate, Ark, Gwenview, Spectacle |
 | Langue | Français (`fr_FR.UTF-8`), clavier AZERTY, fuseau Europe/Paris |
 | Installateur | Calamares 3.4, compilé depuis les sources (`pkgbuilds/calamares`) |
+| Machines virtuelles | Outils invités VirtualBox, VMware, QEMU/SPICE (actifs seulement dans une VM) |
 
 ### Habillage Sola (première version)
 
@@ -56,6 +57,52 @@ Vérifiez toujours la somme SHA-256 (elle doit être identique au fichier `.sha2
 ```powershell
 Get-FileHash .\sola-os-AAAA.MM.JJ-x86_64.iso -Algorithm SHA256
 ```
+
+## Tester dans une VM
+
+Le plus prudent est d'essayer Sola OS dans une machine virtuelle avant de toucher au portable.
+Sous Windows 11 Famille (pas d'Hyper-V), utilisez **VirtualBox** (gratuit) ou **VMware Workstation Pro**
+(gratuit pour un usage personnel). L'ISO démarre en **UEFI** comme en **BIOS**.
+
+Les outils invités (VirtualBox, VMware, QEMU/SPICE) sont inclus dans l'ISO. Leurs services ne démarrent
+que si une machine virtuelle est détectée (`ConditionVirtualization`) : ils restent inactifs sur le vrai portable.
+
+### Réglages conseillés
+
+| Réglage | Valeur |
+| --- | --- |
+| Type de système | Linux → Arch Linux (64 bits) |
+| Micrologiciel | **EFI activé** (comme le portable) |
+| Processeurs | 4 cœurs |
+| Mémoire | 8 Go |
+| Disque | 40 Go, alloué dynamiquement |
+| Affichage (VirtualBox) | Contrôleur graphique **VMSVGA**, **accélération 3D activée**, 128 Mo de mémoire vidéo |
+| Affichage (VMware) | « Accélérer les graphismes 3D » activé |
+| Lecteur optique | l'ISO de Sola OS |
+
+### VirtualBox, pas à pas
+
+1. *Nouvelle* → nom « Sola OS », choisir l'ISO, type **Linux**, version **Arch Linux (64-bit)**.
+   Cocher *Ignorer l'installation sans surveillance* (Calamares s'en charge).
+2. Matériel : 8192 Mo, 4 processeurs, **cocher « Activer EFI »**. Disque : 40 Go.
+3. Avant de démarrer : *Configuration → Affichage* → contrôleur **VMSVGA**, *Activer l'accélération 3D*.
+4. Démarrer la VM : choisir **« Sola OS — essayer ou installer »**, la session d'essai s'ouvre.
+5. Pour installer dans la VM : icône **Installer Sola OS**, puis « Effacer le disque » (seul le disque virtuel est effacé).
+   À la fin, éteindre la VM, retirer l'ISO (*Configuration → Stockage*) et redémarrer.
+
+### VMware Workstation Pro
+
+1. *Create a New Virtual Machine* → *Typical* → choisir l'ISO → *Linux*, version *Other Linux 6.x kernel 64-bit*.
+2. 40 Go, puis *Customize Hardware* : 8 Go, 4 cœurs, *Display → Accelerate 3D graphics*.
+3. *VM → Settings → Options → Advanced → Firmware type* : **UEFI** (sans Secure Boot).
+
+### Si l'affichage pose problème
+
+- Écran noir ou fenêtres qui clignotent : désactiver l'accélération 3D. Plasma passe alors en rendu
+  logiciel (`llvmpipe`), plus lent mais stable.
+- Rien ne s'affiche du tout : choisir **« mode graphique de secours »** au démarrage.
+- La fenêtre de la VM ne s'adapte pas toute seule : *Configuration du système → Affichage et écran* pour choisir la résolution.
+- Le rendu en VM ne reflète pas les performances réelles du portable (Radeon Vega 8 avec pilotes natifs).
 
 ## Mettre Sola OS sur une clé USB
 

@@ -1,9 +1,10 @@
-# Garde l'identité « Sola OS » quand le paquet filesystem est mis à jour.
+# Garde l'identité « Sola OS » quand filesystem ou lsb-release sont mis à jour.
 [Trigger]
 Operation = Install
 Operation = Upgrade
 Type = Package
 Target = filesystem
+Target = lsb-release
 
 [Action]
 Description = Sola OS : écriture de /usr/lib/os-release...

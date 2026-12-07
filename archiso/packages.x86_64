@@ -37,6 +37,12 @@ vulkan-radeon
 power-profiles-daemon
 sof-firmware
 
+# --- Machines virtuelles (services actifs seulement si une VM est détectée) ---
+virtualbox-guest-utils
+open-vm-tools
+qemu-guest-agent
+spice-vdagent
+
 # --- Réseau, son, Bluetooth ------------------------------------------------
 networkmanager
 wireless-regdb
